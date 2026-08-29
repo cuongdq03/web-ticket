@@ -1,4 +1,4 @@
-# Asset IT Complete 
+# Asset IT
 
 Hệ thống quản lý tài sản IT gồm React/Vite frontend, Node.js/Express API, SQLite database và Python endpoint agent.
 
