@@ -1,4 +1,5 @@
 # Asset IT
+<img width="1888" height="892" alt="Screenshot 2026-08-29 171738" src="https://github.com/user-attachments/assets/09cfde90-190a-4989-b294-af9233095997" />
 
 Hệ thống quản lý tài sản IT gồm React/Vite frontend, Node.js/Express API, SQLite database và Python endpoint agent.
 
