@@ -1,0 +1,5 @@
+import bcrypt from 'bcryptjs';
+import { db } from './db.js';
+export function list(req,res){res.json(db.prepare('SELECT id,username,role,full_name,created_at FROM users ORDER BY id').all());}
+export function create(req,res){const {username,password,role='USER',full_name}=req.body||{};if(!username||!password)return res.status(400).json({message:'Username và password là bắt buộc'});try{const r=db.prepare('INSERT INTO users(username,password_hash,role,full_name) VALUES(?,?,?,?)').run(username,bcrypt.hashSync(password,10),role,full_name||username);res.status(201).json(db.prepare('SELECT id,username,role,full_name,created_at FROM users WHERE id=?').get(r.lastInsertRowid));}catch(e){res.status(400).json({message:e.message.includes('UNIQUE')?'Username đã tồn tại':e.message});}}
+export function changePassword(req,res){const {password}=req.body||{};if(!password)return res.status(400).json({message:'Password bắt buộc'});db.prepare('UPDATE users SET password_hash=? WHERE id=?').run(bcrypt.hashSync(password,10),req.params.id);res.json({message:'Đã đổi mật khẩu'});}

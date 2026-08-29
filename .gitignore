@@ -1,0 +1,11 @@
+node_modules/
+.env
+*.db
+*.db-shm
+*.db-wal
+dist/
+__pycache__/
+*.pyc
+agent/venv/
+.vscode/
+.DS_Store
